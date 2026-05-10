@@ -1,5 +1,5 @@
-import { PrismaClient } from '@prisma/client'
-import { colleges } from '../src/lib/mockData'
+const { PrismaClient } = require('@prisma/client')
+import { mockColleges } from '../src/lib/mockData'
 
 const prisma = new PrismaClient()
 
@@ -16,7 +16,7 @@ async function main() {
   await prisma.college.deleteMany()
 
   // Seed colleges
-  for (const college of colleges) {
+  for (const college of mockColleges) {
     await prisma.college.create({
       data: {
         id: college.id,
