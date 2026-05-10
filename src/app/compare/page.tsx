@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { College } from '@/types'
-import { getAllColleges, getCollegesByIds } from '@/lib/postgres-db'
+import { getAllColleges, getCollegesByIds } from '@/lib/database-fallback'
 
 export default function ComparePage() {
   const [allColleges, setAllColleges] = useState<College[]>([])

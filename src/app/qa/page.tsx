@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Question, Answer } from '@/types'
-import { getQuestions, createQuestion, createAnswer } from '@/lib/postgres-db'
+import { getQuestions, createQuestion, createAnswer } from '@/lib/database-fallback'
 
 export default function QAPage() {
   const [questions, setQuestions] = useState<Question[]>([])

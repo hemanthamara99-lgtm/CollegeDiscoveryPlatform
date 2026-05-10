@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { College } from '@/types'
-import { predictColleges } from '@/lib/postgres-db'
+import { predictColleges } from '@/lib/database-fallback'
 
 export default function PredictorPage() {
   const [exam, setExam] = useState<'JEE' | 'NEET' | 'CET' | 'COMEDK'>('JEE')

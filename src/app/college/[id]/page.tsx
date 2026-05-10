@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { College } from '@/types'
-import { getCollegeById } from '@/lib/postgres-db'
+import { getCollegeById } from '@/lib/database-fallback'
 
 export default function CollegeDetailPage() {
   const params = useParams()

@@ -5,7 +5,7 @@ import CollegeCard from '@/components/CollegeCard'
 import SearchFilters from '@/components/SearchFilters'
 import Pagination from '@/components/Pagination'
 import { College } from '@/types'
-import { getAllColleges } from '@/lib/postgres-db'
+import { getAllColleges } from '@/lib/database-fallback'
 
 export default function Home() {
   const [colleges, setColleges] = useState<College[]>([])
@@ -31,7 +31,7 @@ export default function Home() {
       setColleges(result.colleges)
       setTotalPages(result.totalPages)
       setTotal(result.total)
-      setCurrentPage(result.page)
+      setCurrentPage(result.currentPage)
     } catch (error) {
       console.error('Error fetching colleges:', error)
     } finally {
@@ -41,7 +41,7 @@ export default function Home() {
 
   useEffect(() => {
     fetchColleges()
-  }, [])
+  }, [filters.search, filters.location, filters.fees, filters.course, currentPage])
 
   const handleFilterChange = (newFilters: typeof filters) => {
     setFilters(newFilters)
