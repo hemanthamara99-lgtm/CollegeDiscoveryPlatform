@@ -1,0 +1,112 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model College {
+  id           String   @id @default(cuid())
+  name         String
+  location     String
+  state        String
+  tuitionFees  Float
+  totalFees    Float
+  rating       Float
+  courses      String   // JSON string of courses array
+  placementPct Float
+  avgPackage   Float
+  description  String
+  website      String
+  type         String   // 'government' | 'private'
+  established  Int
+  accreditation String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  savedColleges SavedCollege[]
+  comparisons   ComparisonCollege[]
+
+  @@map("colleges")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  name             String
+  email            String   @unique
+  password         String
+  savedColleges    SavedCollege[]
+  comparisons      Comparison[]
+  questions        Question[]
+  answers          Answer[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("users")
+}
+
+model SavedCollege {
+  id        String   @id @default(cuid())
+  userId    String
+  collegeId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, collegeId])
+  @@map("saved_colleges")
+}
+
+model Comparison {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  colleges  ComparisonCollege[]
+  createdAt DateTime @default(now())
+
+  @@map("comparisons")
+}
+
+model ComparisonCollege {
+  id           String      @id @default(cuid())
+  comparisonId String
+  collegeId    String
+  comparison   Comparison @relation(fields: [comparisonId], references: [id], onDelete: Cascade)
+  college      College     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([comparisonId, collegeId])
+  @@map("comparison_colleges")
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  content   String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers   Answer[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("questions")
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  content    String
+  likes      Int      @default(0)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("answers")
+}
